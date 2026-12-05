@@ -18,3 +18,4 @@ just ci
 ## Documentation
 
 - [Data model](docs/data-model.md)
+- [Collectors](docs/collectors.md)
