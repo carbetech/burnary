@@ -3,6 +3,7 @@
 //! A log that changed since the last pass is read again from the start: the store ignores
 //! what it already knows. This keeps collectors stateless and handles rotation and rewrites.
 
+pub mod claude;
 pub mod codex;
 
 use std::fmt;
