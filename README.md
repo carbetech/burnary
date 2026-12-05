@@ -14,3 +14,7 @@ just ci
 ## License
 
 [Apache-2.0](LICENSE)
+
+## Documentation
+
+- [Data model](docs/data-model.md)

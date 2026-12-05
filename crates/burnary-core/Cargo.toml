@@ -7,5 +7,8 @@ rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 
+[dependencies]
+rusqlite = { version = "0.43", features = ["bundled", "fallible_uint"] }
+
 [lints]
 workspace = true
