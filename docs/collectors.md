@@ -23,3 +23,19 @@ Limits:
 - A log mixing old reports and records only has its records counted.
 - Archived sessions are outside `sessions/` and are not collected.
 - Rereading changed logs costs time proportional to their size.
+
+## Claude Code
+
+Source: `projects/**/*.jsonl` in the Claude configuration directory. The observed format is not a
+documented, stable interface (checked with Claude Code 2.1.337 and earlier logs).
+
+- One event per message identifier. A message logged several times, or copied into a resumed
+  session, is counted once with its highest counts, in the first session read.
+- A subagent is a session named `<session>/<agent>`, linked to its parent.
+- Locally generated `<synthetic>` messages are ignored.
+- The project is the working directory of the first call read.
+
+Limits:
+
+- Calls that are not written to the logs cannot be counted.
+- Logs deleted before being collected are lost.
