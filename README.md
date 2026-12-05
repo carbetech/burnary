@@ -2,7 +2,7 @@
 
 Open-source observability for AI coding agents.
 
-> Early development: only the project skeleton exists. Nothing is collected or reported yet.
+> Early development: `burnary` imports Claude Code and Codex history. No reports yet.
 
 ## Development
 
@@ -19,3 +19,4 @@ just ci
 
 - [Data model](docs/data-model.md)
 - [Collectors](docs/collectors.md)
+- [History import](docs/import.md)

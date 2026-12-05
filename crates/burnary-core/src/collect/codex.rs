@@ -102,7 +102,7 @@ struct Call {
 }
 
 #[derive(Default)]
-struct Codex {
+pub(super) struct Codex {
     meta: Option<Meta>,
     turn_models: HashMap<String, String>,
     model: Option<String>,
