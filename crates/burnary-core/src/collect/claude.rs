@@ -90,7 +90,7 @@ impl Usage {
 }
 
 #[derive(Default)]
-struct Claude {
+pub(super) struct Claude {
     sessions: HashMap<String, Session>,
     events: Vec<UsageEvent>,
 }

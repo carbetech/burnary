@@ -145,3 +145,23 @@ fn a_missing_directory_is_unavailable_rather_than_empty() {
 
     assert!(matches!(result, Err(Error::Unavailable(_))), "{result:?}");
 }
+
+#[test]
+fn compressed_logs_are_read_and_not_counted_twice() {
+    let dir = TempDir::new("compressed");
+    let text = fixture_lines().concat();
+    // Without the final newline: a compressed log is complete.
+    let compressed = zstd::encode_all(text.trim_end().as_bytes(), 0).unwrap();
+    fs::write(dir.0.join("log.jsonl.zst"), compressed).unwrap();
+    fs::write(dir.0.join("broken.jsonl.zst"), "not zstd").unwrap();
+    let mut store = Store::open_in_memory().unwrap();
+
+    let report = codex::collect(&mut store, &dir.0).unwrap();
+    assert_eq!((report.files_read, report.unreadable), (1, 1));
+    assert_eq!(totals(&events(&store, "main")), (110, 190, 50));
+
+    // The same log, also present uncompressed.
+    fs::write(dir.0.join("log.jsonl"), text).unwrap();
+    codex::collect(&mut store, &dir.0).unwrap();
+    assert_eq!(events(&store, "main").len(), 2);
+}

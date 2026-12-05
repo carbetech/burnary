@@ -9,7 +9,7 @@ followed. A missing log directory is reported as unavailable, not as zero usage.
 
 ## Codex
 
-Source: `sessions/**/*.jsonl` in the Codex home. The observed format is not a documented,
+Source: `sessions/**/*.jsonl` in the Codex home, plain or compressed (`.jsonl.zst`). The observed format is not a documented,
 stable interface (checked with Codex CLI 0.146.0 and earlier logs).
 
 - One event per `token_usage_record`, identified by its `response_id`.
@@ -21,7 +21,7 @@ stable interface (checked with Codex CLI 0.146.0 and earlier logs).
 Limits:
 
 - A log mixing old reports and records only has its records counted.
-- Archived sessions are outside `sessions/` and are not collected.
+- Archived sessions are outside `sessions/`; the [history import](import.md) includes them.
 - Rereading changed logs costs time proportional to their size.
 
 ## Claude Code
